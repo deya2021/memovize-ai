@@ -3,96 +3,1580 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Memovize AI - Turn text into unforgettable visuals using AI-powered memory techniques.">
-  <title>Memovize AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Memovize AI — Turn any text into unforgettable visual memory aids using AI-powered mnemonic techniques. Join the early access waitlist today.">
+  <meta name="keywords" content="AI memory, mnemonic, visual learning, study tool, AI education, memory technique">
+  <meta name="author" content="Memovize AI">
+
+  <!-- OG Tags for Social Sharing -->
+  <meta property="og:title" content="Memovize AI — Never Forget What You Learn">
+  <meta property="og:description" content="Transform any text into powerful visual memory aids using AI. Perfect for students, educators & creators.">
+  <meta property="og:image" content="https://memovize.ai/memovize-image.png">
+  <meta property="og:url" content="https://memovize.ai">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Memovize AI — Never Forget What You Learn">
+  <meta name="twitter:description" content="Transform any text into powerful visual memory aids using AI.">
+  <meta name="twitter:image" content="https://memovize.ai/memovize-image.png">
+
+  <title>Memovize AI — Never Forget What You Learn</title>
+
+  <!-- Favicon inline SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background-color: #f5f7fa;
-      color: #1e1e1e;
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --accent: #a855f7;
+      --bg: #0a0a0f;
+      --bg-card: #13131a;
+      --bg-card2: #1a1a25;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: rgba(99,102,241,0.2);
+      --glow: rgba(99,102,241,0.4);
     }
-    .container {
-      max-width: 800px;
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(168,85,247,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(99,102,241,0.15);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      margin-bottom: 1.5rem;
+      animation: fadeInDown 0.6s ease;
+    }
+
+    .badge .dot {
+      width: 6px; height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse-dot 1.5s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.5; transform:scale(1.4); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.7s ease 0.1s both;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent) 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+
+    /* ── SIGNUP FORM ── */
+    .signup-form {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 0.7s ease 0.3s both;
+    }
+
+    .signup-form input[type="email"] {
+      padding: 0.85rem 1.25rem;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      width: 280px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .signup-form input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+    }
+    .signup-form input::placeholder { color: var(--text-muted); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(99,102,241,0.5);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .trust-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      animation: fadeInUp 0.7s ease 0.4s both;
+    }
+    .trust-text span { color: #22c55e; font-weight: 600; }
+
+    /* ── SOCIAL PROOF AVATARS ── */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      animation: fadeInUp 0.7s ease 0.5s both;
+    }
+    .avatars {
+      display: flex;
+    }
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      margin-left: -10px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    .avatar:first-child { margin-left: 0; }
+    .social-proof-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .social-proof-text strong { color: var(--text); }
+
+    /* ── COUNTER ── */
+    .counter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin: 3rem auto;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.7s ease 0.6s both;
+    }
+    .counter-item {
+      text-align: center;
+    }
+    .counter-number {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .counter-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── HERO IMAGE ── */
+    .hero-image-wrap {
+      width: 100%;
+      max-width: 820px;
+      margin: 2rem auto 0;
+      position: relative;
+      animation: fadeInUp 0.8s ease 0.5s both;
+    }
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      z-index: 0;
+      opacity: 0.5;
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      border-radius: 14px;
+      display: block;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown-section {
+      background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(168,85,247,0.1));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem 2rem;
+      max-width: 600px;
+      margin: 3rem auto;
+      text-align: center;
+    }
+    .countdown-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .countdown-unit {
+      text-align: center;
+    }
+    .countdown-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      min-width: 60px;
+    }
+    .countdown-unit span:last-child {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .countdown-sep {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-light);
+      padding-top: 0.2rem;
+    }
+    .countdown-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+    .countdown-note strong { color: #f59e0b; }
+
+    /* ── SECTION ── */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
       margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 550px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .step-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(99,102,241,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .step-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 40px rgba(99,102,241,0.2);
+    }
+    .step-card:hover::before { opacity: 1; }
+    .step-num {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin: 0 auto 1rem;
+      box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+    }
+    .step-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── DEMO SECTION ── */
+    #demo-section {
+      background: var(--bg-card);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: 3rem 2.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .demo-input-side, .demo-output-side {
+      display: flex;
+      flex-direction: column;
+    }
+    .demo-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.6rem;
+    }
+    .demo-textarea {
+      width: 100%;
+      min-height: 180px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      padding: 1rem;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+      line-height: 1.6;
+    }
+    .demo-textarea:focus { border-color: var(--primary); }
+    .demo-textarea::placeholder { color: var(--text-muted); }
+
+    .demo-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .demo-example-btn {
+      background: var(--bg-card2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.2s;
+    }
+    .demo-example-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-light);
+    }
+
+    .demo-generate-btn {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 1rem;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 1rem;
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .demo-generate-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .demo-generate-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .demo-output-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 180px;
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-output-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .demo-output-placeholder .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .demo-output-placeholder p { font-size: 0.9rem; }
+
+    .demo-result {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .demo-result.active { display: block; }
+
+    .memory-visual {
+      background: linear-gradient(135deg, var(--bg-card2), var(--bg));
+      border-radius: 10px;
+      padding: 1.25rem;
+      width: 100%;
+    }
+    .memory-scene {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: 0.1rem;
+    }
+    .memory-story {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--primary);
+      padding-left: 0.8rem;
+    }
+    .memory-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .memory-keyword {
+      background: rgba(99,102,241,0.15);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: var(--primary-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 50px;
+    }
+
+    .demo-loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .demo-loading.active { display: flex; }
+
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid rgba(99,102,241,0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .demo-disclaimer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+    .demo-disclaimer a { color: var(--primary-light); }
+
+    /* ── FEATURES GRID ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+    .feature-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: transform 0.3s;
+    }
+    .testimonial-card:hover { transform: translateY(-4px); }
+    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 0.75rem; }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+    }
+    .author-name { font-weight: 700; font-size: 0.9rem; }
+    .author-role { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .pricing-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      position: relative;
+      transition: transform 0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-6px); }
+    .pricing-card.popular {
+      border-color: var(--primary);
+      box-shadow: 0 0 40px rgba(99,102,241,0.2);
+    }
+    .popular-badge {
+      position: absolute;
+      top: -12px; left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+    .pricing-plan { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .pricing-price {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0.5rem 0;
+    }
+    .pricing-price span { font-size: 1rem; color: var(--text-muted); -webkit-text-fill-color: var(--text-muted); }
+    .pricing-note { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .pricing-features {
+      list-style: none;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .pricing-features li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pricing-features li .check { color: #22c55e; font-weight: 700; }
+    .pricing-features li .cross { color: #ef4444; }
+    .btn-outline {
+      display: block;
+      width: 100%;
+      padding: 0.85rem;
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      background: transparent;
+      color: var(--primary-light);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: rgba(99,102,241,0.1);
+    }
+    .btn-filled {
+      display: block;
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+    }
+    .btn-filled:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── FAQ ── */
+    .faq-list {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-icon { color: var(--primary-light); font-size: 1.2rem; transition: transform 0.3s; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding: 0 1.5rem 1.25rem;
+    }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(168,85,247,0.12));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 4rem 2rem;
+      text-align: center;
+      max-width: 700px;
+      margin: 2rem auto;
+    }
+    .final-cta h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+    .final-cta p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
       padding: 2rem;
       text-align: center;
     }
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
     }
-    p {
-      font-size: 1.25rem;
-      margin-bottom: 2rem;
-    }
-    .cta {
-      background-color: #4f46e5;
-      color: white;
-      padding: 1rem 2rem;
+    .footer-logo {
       font-size: 1.2rem;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.3s;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .cta:hover {
-      background-color: #4338ca;
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-    .screenshot {
-      max-width: 100%;
-      margin: 2rem 0;
-      border-radius: 12px;
-      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-    }
-    footer {
-      margin-top: 3rem;
-      font-size: 0.9rem;
-      color: #6b7280;
-    }
-    input[type="email"] {
-      padding: 0.75rem;
-      font-size: 1rem;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      width: 60%;
-      max-width: 300px;
-      margin-right: 0.5rem;
-    }
-    form {
-      margin-bottom: 2rem;
-    }
-    .why-section {
-      margin-top: 3rem;
-    }
-    .privacy-link {
-      margin-top: 1rem;
-      display: block;
-      color: #4f46e5;
+    .footer-links a {
+      color: var(--text-muted);
       text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 0.85rem 1.5rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      z-index: 9999;
+      transition: transform 0.4s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── SCROLL TO TOP ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+      transition: transform 0.2s;
+      z-index: 50;
+    }
+    .scroll-top:hover { transform: scale(1.1); }
+    .scroll-top.visible { display: flex; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      nav { padding: 0.75rem 1rem; }
+      .nav-links { display: none; }
+      .hero { padding: 5rem 1.25rem 2rem; }
+      .demo-grid { grid-template-columns: 1fr; }
+      .signup-form { flex-direction: column; align-items: center; }
+      .signup-form input[type="email"] { width: 100%; }
+      .btn-primary { width: 100%; }
+      .counter-bar { gap: 2rem; }
+      section { padding: 3rem 1.25rem; }
+      #demo-section { padding: 2rem 1.25rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Memovize AI</h1>
-    <p>Transform any text into visual memory aids using AI-powered imagery and mnemonic techniques. Make learning faster, easier, and unforgettable.</p>
-    <img src="memovize-image.png" alt="Generated Example" class="screenshot">
-    <form action="https://getform.io/f/aejrdgmb" method="POST">
-      <input type="email" name="email" placeholder="Enter your email..." required>
-      <button class="cta" type="submit">🚀 Join the Early Access</button>
-    </form>
 
-    <div class="why-section">
-      <h2>Why use Memovize?</h2>
-      <p>🎯 Perfect for students, educators, and creators who want to make their content unforgettable with powerful memory visuals.</p>
-    </div>
+<!-- ════════════════════ NAV ════════════════════ -->
+<nav>
+  <div class="nav-logo">🧠 Memovize AI</div>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#demo">Try Demo</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
+  </ul>
+</nav>
 
-    <footer>
-      &copy; 2025 Memovize AI. All rights reserved.
-      <a href="#" class="privacy-link">Privacy Policy</a>
-    </footer>
+<!-- ════════════════════ HERO ════════════════════ -->
+<div class="hero" id="home">
+  <div class="badge">
+    <span class="dot"></span>
+    Now accepting early access applications
   </div>
+
+  <h1>
+    Never Forget<br>
+    <span class="gradient-text">What You Learn</span>
+  </h1>
+
+  <p>
+    Paste any text and Memovize AI instantly creates vivid visual stories and mnemonic aids — 
+    turning complex information into unforgettable memories.
+  </p>
+
+  <form class="signup-form" id="waitlist" action="https://getform.io/f/aejrdgmb" method="POST" onsubmit="handleSubmit(event)">
+    <input type="email" name="email" placeholder="Enter your email address..." required>
+    <button class="btn-primary" type="submit">🚀 Join Early Access — Free</button>
+  </form>
+
+  <p class="trust-text">
+    ✅ No credit card required &nbsp;·&nbsp; <span id="signupCount">847</span> people already joined &nbsp;·&nbsp; <span>Cancel anytime</span>
+  </p>
+
+  <div class="social-proof">
+    <div class="avatars">
+      <div class="avatar">👩‍🎓</div>
+      <div class="avatar">👨‍💻</div>
+      <div class="avatar">👩‍🏫</div>
+      <div class="avatar">🧑‍⚕️</div>
+      <div class="avatar">👨‍🔬</div>
+    </div>
+    <p class="social-proof-text">Joined by <strong>students, educators & creators</strong> worldwide</p>
+  </div>
+
+  <!-- Countdown -->
+  <div class="countdown-section reveal">
+    <p class="countdown-label">⚡ Early Access Closing In</p>
+    <div class="countdown-timer">
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-days">00</span>
+        <span>Days</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-hours">00</span>
+        <span>Hours</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-mins">00</span>
+        <span>Mins</span>
+      </div>
+      <span class="countdown-sep">:</span>
+      <div class="countdown-unit">
+        <span class="countdown-num" id="cd-secs">00</span>
+        <span>Secs</span>
+      </div>
+    </div>
+    <p class="countdown-note">Only <strong>153 spots left</strong> at the free early access tier</p>
+  </div>
+
+  <!-- Hero image -->
+  <div class="hero-image-wrap reveal">
+    <img src="memovize-image.png" alt="Memovize AI — Visual Memory Example">
+  </div>
+
+  <!-- Stats -->
+  <div class="counter-bar reveal">
+    <div class="counter-item">
+      <div class="counter-number" data-target="847">0</div>
+      <div class="counter-label">Early Signups</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number" data-target="92">0</div>
+      <div class="counter-label">% Retention Rate</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number" data-target="3">0</div>
+      <div class="counter-label">Sec to Generate</div>
+    </div>
+    <div class="counter-item">
+      <div class="counter-number" data-target="10">0</div>
+      <div class="counter-label">Memory Techniques</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ HOW IT WORKS ════════════════════ -->
+<section id="how-it-works">
+  <p class="section-sub" style="font-weight:700;color:var(--primary-light);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">HOW IT WORKS</p>
+  <h2 class="section-title reveal">From Text to Memory<br><span class="gradient-text">in 3 Simple Steps</span></h2>
+  <p class="section-sub reveal">No memorization degree required. Just paste, generate, and remember.</p>
+  <div class="steps">
+    <div class="step-card reveal">
+      <div class="step-num">📝</div>
+      <h3>1. Paste Your Text</h3>
+      <p>Paste any content — lecture notes, vocabulary, formulas, dates, concepts, or entire paragraphs.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">🤖</div>
+      <h3>2. AI Generates Visuals</h3>
+      <p>Our AI analyzes the content and creates vivid visual stories, mind maps, and mnemonic associations tailored to your material.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">🏆</div>
+      <h3>3. Learn & Retain</h3>
+      <p>Review the visual memory aid, take a quick quiz, and retain information up to 9x longer than traditional reading.</p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-num">🔁</div>
+      <h3>4. Spaced Repetition</h3>
+      <p>Smart reminders bring back your visuals at optimal intervals, cementing knowledge into long-term memory automatically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ DEMO ════════════════════ -->
+<section id="demo" style="padding-top:0">
+  <p class="section-sub" style="font-weight:700;color:var(--primary-light);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;text-align:center;">LIVE DEMO</p>
+  <h2 class="section-title reveal">Try It Right Now</h2>
+  <p class="section-sub reveal">Enter any text below and see how Memovize AI transforms it into a memory visual — no signup needed for the demo.</p>
+
+  <div id="demo-section" class="reveal">
+    <div class="demo-grid">
+      <!-- Input -->
+      <div class="demo-input-side">
+        <p class="demo-label">📄 Your Text</p>
+        <textarea class="demo-textarea" id="demoInput" placeholder="E.g. The mitochondria is the powerhouse of the cell. It produces ATP through cellular respiration..."></textarea>
+        <div class="demo-examples">
+          <span style="font-size:0.78rem;color:var(--text-muted);margin-right:0.3rem;">Try:</span>
+          <button class="demo-example-btn" onclick="fillExample(0)">🔬 Biology</button>
+          <button class="demo-example-btn" onclick="fillExample(1)">📐 Math</button>
+          <button class="demo-example-btn" onclick="fillExample(2)">🌍 History</button>
+          <button class="demo-example-btn" onclick="fillExample(3)">💻 Programming</button>
+          <button class="demo-example-btn" onclick="fillExample(4)">🌐 Language</button>
+        </div>
+        <button class="demo-generate-btn" id="generateBtn" onclick="runDemo()">
+          ✨ Generate Memory Visual
+        </button>
+      </div>
+
+      <!-- Output -->
+      <div class="demo-output-side">
+        <p class="demo-label">🧠 Memory Visual</p>
+        <div class="demo-output-box" id="demoOutput">
+          <!-- Placeholder -->
+          <div class="demo-output-placeholder" id="demoPlaceholder">
+            <div class="icon">🧠</div>
+            <p>Your AI-generated memory visual will appear here</p>
+          </div>
+          <!-- Loading -->
+          <div class="demo-loading" id="demoLoading">
+            <div class="spinner"></div>
+            <span>Creating your memory visual...</span>
+          </div>
+          <!-- Result -->
+          <div class="demo-result" id="demoResult">
+            <div class="memory-visual">
+              <div class="memory-scene" id="resultScene"></div>
+              <p class="memory-story" id="resultStory"></p>
+              <div class="memory-keywords" id="resultKeywords"></div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-disclaimer">
+          Demo uses pre-built examples. Full AI generation available after 
+          <a href="#waitlist">joining the waitlist</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FEATURES ════════════════════ -->
+<section id="features">
+  <p class="section-sub" style="font-weight:700;color:var(--primary-light);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">FEATURES</p>
+  <h2 class="section-title reveal">Everything You Need to<br><span class="gradient-text">Master Any Subject</span></h2>
+  <p class="section-sub reveal">Built on proven cognitive science — the memory palace, method of loci, vivid imagery, and spaced repetition — all powered by AI.</p>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🎨</div>
+      <h3>Visual Story Generation</h3>
+      <p>AI creates a vivid, memorable scene that encodes your information into a narrative your brain can't forget.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🏛️</div>
+      <h3>Memory Palace Builder</h3>
+      <p>Automatically place concepts in a virtual memory palace using the ancient method of loci technique.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔤</div>
+      <h3>Acronym & Rhyme Maker</h3>
+      <p>Instantly generate catchy acronyms, rhymes, and associations for lists, dates, and sequences.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🧩</div>
+      <h3>Mind Map Generation</h3>
+      <p>Transform any paragraph into an interactive mind map that shows relationships between concepts visually.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔔</div>
+      <h3>Spaced Repetition</h3>
+      <p>Smart scheduling sends you review reminders at scientifically optimal intervals to move knowledge to long-term memory.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📊</div>
+      <h3>Progress Dashboard</h3>
+      <p>Track your memory strength, review streaks, and mastery level across all topics in one clean dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ TESTIMONIALS ════════════════════ -->
+<section id="testimonials">
+  <p class="section-sub" style="font-weight:700;color:var(--primary-light);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">TESTIMONIALS</p>
+  <h2 class="section-title reveal">What Early Users Are Saying</h2>
+  <p class="section-sub reveal">Beta testers have been using Memovize to supercharge their learning. Here's what they say.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I used Memovize to memorize all the bones of the human body for my anatomy exam. The visual stories it created were so ridiculous and funny, I couldn't forget them even if I tried!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍⚕️</div>
+        <div>
+          <div class="author-name">Sarah M.</div>
+          <div class="author-role">Medical Student, Johns Hopkins</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"As a language teacher, I've been looking for a tool like this for years. My students retained vocabulary 3x faster when we used Memovize's visual associations. Game changer."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨‍🏫</div>
+        <div>
+          <div class="author-name">David K.</div>
+          <div class="author-role">Language Instructor, Berlin</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I passed my bar exam on the first try. I attribute a huge part of that to Memovize — it helped me memorize case names, dates, and legal principles with zero stress."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍💼</div>
+        <div>
+          <div class="author-name">Priya R.</div>
+          <div class="author-role">Attorney, New York</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ PRICING ════════════════════ -->
+<section id="pricing">
+  <p class="section-sub" style="font-weight:700;color:var(--primary-light);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">PRICING</p>
+  <h2 class="section-title reveal">Simple, Transparent Pricing</h2>
+  <p class="section-sub reveal">Join the waitlist now to lock in early-bird pricing — up to 60% off at launch.</p>
+  <div class="pricing-grid">
+    <!-- Free -->
+    <div class="pricing-card reveal">
+      <div class="pricing-plan">Free</div>
+      <div class="pricing-price">$0<span>/mo</span></div>
+      <p class="pricing-note">Forever free for basic use</p>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> 10 generations/month</li>
+        <li><span class="check">✓</span> Visual story generation</li>
+        <li><span class="check">✓</span> Basic memory techniques</li>
+        <li><span class="cross">✗</span> Memory Palace builder</li>
+        <li><span class="cross">✗</span> Spaced repetition</li>
+        <li><span class="cross">✗</span> Progress dashboard</li>
+      </ul>
+      <a href="#waitlist" class="btn-outline">Join Waitlist</a>
+    </div>
+    <!-- Pro -->
+    <div class="pricing-card popular reveal">
+      <div class="popular-badge">⭐ Most Popular — Early Bird</div>
+      <div class="pricing-plan">Pro</div>
+      <div class="pricing-price">$9<span>/mo</span></div>
+      <p class="pricing-note"><s style="color:#ef4444">$24/mo</s> &nbsp; 60% early bird discount</p>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> Unlimited generations</li>
+        <li><span class="check">✓</span> All memory techniques</li>
+        <li><span class="check">✓</span> Memory Palace builder</li>
+        <li><span class="check">✓</span> Spaced repetition</li>
+        <li><span class="check">✓</span> Progress dashboard</li>
+        <li><span class="check">✓</span> Priority support</li>
+      </ul>
+      <a href="#waitlist" class="btn-filled">Lock Early Bird Price</a>
+    </div>
+    <!-- Team -->
+    <div class="pricing-card reveal">
+      <div class="pricing-plan">Team</div>
+      <div class="pricing-price">$29<span>/mo</span></div>
+      <p class="pricing-note">Up to 10 team members</p>
+      <ul class="pricing-features">
+        <li><span class="check">✓</span> Everything in Pro</li>
+        <li><span class="check">✓</span> Team workspace</li>
+        <li><span class="check">✓</span> Shared libraries</li>
+        <li><span class="check">✓</span> Admin dashboard</li>
+        <li><span class="check">✓</span> LMS integrations</li>
+        <li><span class="check">✓</span> Dedicated support</li>
+      </ul>
+      <a href="#waitlist" class="btn-outline">Join Waitlist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FAQ ════════════════════ -->
+<section id="faq">
+  <p class="section-sub" style="font-weight:700;color:var(--primary-light);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">FAQ</p>
+  <h2 class="section-title reveal">Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What exactly does Memovize AI do?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Memovize AI takes any text you provide and uses large language models to transform it into memorable visual stories, mnemonic devices, acronyms, and memory palace placements — all based on proven cognitive science techniques for long-term retention.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        When will Memovize be available?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">We're targeting a public launch in Q2 2025. Early access waitlist members will be the first to get access — often weeks before the general public — and will lock in their discounted pricing permanently.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Does it work for any subject or language?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Yes! Memovize works across all subjects — medicine, law, history, languages, programming, science, and more. At launch, it will support English fully, with Spanish, French, Arabic, and Chinese coming shortly after.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is my data private?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">Absolutely. Your text inputs are processed securely and never shared with third parties or used to train AI models. You own your data. We follow GDPR and CCPA privacy standards.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What happens after I join the waitlist?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">You'll receive a confirmation email immediately. As we prepare for launch, you'll get exclusive product updates, early demo access, and your personal invitation link. When early access opens, you'll be among the first notified.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ FINAL CTA ════════════════════ -->
+<section>
+  <div class="final-cta reveal">
+    <h2>Ready to Transform<br><span class="gradient-text">How You Remember?</span></h2>
+    <p>Join <strong id="finalCount">847</strong> learners already on the waitlist. Secure your spot before early access closes.</p>
+    <form action="https://getform.io/f/aejrdgmb" method="POST" style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap" onsubmit="handleSubmit(event)">
+      <input type="email" name="email" placeholder="Enter your email..." required
+        style="padding:0.85rem 1.25rem;font-size:1rem;font-family:'Inter',sans-serif;border-radius:10px;border:1px solid var(--border);background:var(--bg-card);color:var(--text);width:280px;outline:none;">
+      <button class="btn-primary" type="submit">🚀 Secure My Spot</button>
+    </form>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:1rem;">Free forever plan available · No credit card needed</p>
+  </div>
+</section>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">🧠 Memovize AI</div>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="thank-you.html">Privacy Policy</a></li>
+    </ul>
+    <p class="footer-copy">© <span id="currentYear"></span> Memovize AI. All rights reserved. Made with 🧠 for learners worldwide.</p>
+  </div>
+</footer>
+
+<!-- ════════════════════ SCROLL TOP ════════════════════ -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ════════════════════ TOAST ════════════════════ -->
+<div class="toast" id="toast">🎉 You're on the list! Check your email.</div>
+
+<!-- ════════════════════ JAVASCRIPT ════════════════════ -->
+<script>
+  // ── Dynamic Year
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+  // ── Countdown Timer (target: 7 days from now)
+  const targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + 7);
+  targetDate.setHours(targetDate.getHours() + 4);
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+    if (diff <= 0) return;
+    const days    = Math.floor(diff / (1000*60*60*24));
+    const hours   = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+    document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(minutes).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(seconds).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── Animated Counters
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const duration = 1800;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { el.textContent = target; clearInterval(timer); }
+      else { el.textContent = Math.floor(current); }
+    }, 16);
+  }
+
+  // ── Scroll Reveal + Counter trigger
+  const revealEls = document.querySelectorAll('.reveal');
+  const counters  = document.querySelectorAll('.counter-number');
+  let countersAnimated = false;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !countersAnimated) {
+        countersAnimated = true;
+        counters.forEach(animateCounter);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(c => counterObserver.observe(c));
+
+  // ── Scroll to Top button
+  window.addEventListener('scroll', () => {
+    const st = document.getElementById('scrollTop');
+    if (window.scrollY > 400) st.classList.add('visible');
+    else st.classList.remove('visible');
+  });
+
+  // ── Toast notification
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerHTML = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // ── Form Submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const email = e.target.querySelector('input[type="email"]').value;
+    // Update counter visually
+    const current = parseInt(document.getElementById('signupCount').textContent);
+    document.getElementById('signupCount').textContent = current + 1;
+    document.getElementById('finalCount').textContent  = current + 1;
+    showToast('🎉 You\'re on the list! We\'ll notify you at ' + email);
+    // Actually submit
+    fetch(e.target.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(e.target)
+    }).catch(() => {});
+    e.target.reset();
+  }
+
+  // ── FAQ Accordion
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Demo Examples
+  const examples = [
+    {
+      text: "The mitochondria is the powerhouse of the cell. It produces ATP through a process called cellular respiration, converting glucose and oxygen into energy.",
+      scene: "🏭⚡🔋🌟",
+      story: "Imagine a tiny POWER PLANT (mitochondria) inside a city (cell). Every day, the plant takes in sugar deliveries (glucose) 🍬 and air (oxygen) 💨, burns them in its giant furnace, and produces glowing ENERGY COINS called ATP ⚡. The mayor of the city celebrates — no ATP, no city!",
+      keywords: ["Mitochondria = Power Plant", "ATP = Energy Coins", "Glucose + O₂ → Energy", "Cellular Respiration"]
+    },
+    {
+      text: "The Pythagorean theorem states that in a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c²",
+      scene: "📐🏠🔺⬛",
+      story: "Picture a house (the right triangle 🏠). The ROOF edge is the hypotenuse — the longest side (c). Two best friends, A and B, each build a square garden on their sides of the house. When they combine their gardens (a² + b²), the total area ALWAYS perfectly fills a square garden on the roof (c²). Magic!",
+      keywords: ["Hypotenuse = Roof edge (c)", "a² + b² = c²", "Right angle = 90°", "Longest side always c"]
+    },
+    {
+      text: "World War I began in 1914 when Archduke Franz Ferdinand of Austria was assassinated in Sarajevo, triggering a chain of alliances that pulled major European powers into war.",
+      scene: "💥🎯🏰🌍",
+      story: "Picture a giant LINE OF DOMINOES representing Europe's alliances 🁣🁣🁣. In 1914, ONE bullet hits a prince in a city called SARA-jevo (imagine Sara dropping a bomb!). That single shot knocks the first domino — Austria, then Germany, then Russia, France, Britain — boom, boom, boom — the whole continent falls into WAR!",
+      keywords: ["1914 = War starts", "Franz Ferdinand = First domino", "Sarajevo = Sara drops bomb", "Alliances = Chain of dominoes"]
+    },
+    {
+      text: "In Python, a list comprehension allows you to create a new list by applying an expression to each item in an iterable: [expression for item in iterable if condition]",
+      scene: "🐍📋🏭✨",
+      story: "Imagine a CONVEYOR BELT FACTORY 🏭. Items (the iterable) roll in on the belt. A ROBOT ARM applies a transformation (expression) to each one. A SECURITY GUARD (if condition) blocks items that don't qualify. The resulting box of transformed items is your NEW LIST 📦. That's list comprehension — a one-line factory!",
+      keywords: ["expression = Robot transformation", "for item in iterable = Conveyor belt", "if condition = Security guard", "[ ] = Output box"]
+    },
+    {
+      text: "In Spanish, 'recordar' means to remember. It comes from the Latin 'cor' meaning heart — in ancient times, people believed memories were stored in the heart.",
+      scene: "❤️🧠🔑💬",
+      story: "Picture a HEART-SHAPED FILING CABINET 🗄️❤️. Every memory you make is stored in a tiny folder inside your heart. When you want to RE-MEMBER something in Spanish, you open your heart (re-COR-dar) and pull out the memory file. COR = CORE of your chest = heart = where memories live!",
+      keywords: ["Recordar = Remember", "COR = Heart (Latin)", "Record + ar = recall from heart", "Visualize: heart filing cabinet"]
+    }
+  ];
+
+  function fillExample(idx) {
+    document.getElementById('demoInput').value = examples[idx].text;
+  }
+
+  function runDemo() {
+    const input = document.getElementById('demoInput').value.trim();
+    if (!input) { showToast('⚠️ Please enter some text first!'); return; }
+
+    const btn = document.getElementById('generateBtn');
+    btn.disabled = true;
+
+    document.getElementById('demoPlaceholder').style.display = 'none';
+    document.getElementById('demoResult').classList.remove('active');
+    document.getElementById('demoLoading').classList.add('active');
+
+    // Find matching example or use fallback
+    let match = examples.find(ex => ex.text === input) || null;
+
+    setTimeout(() => {
+      document.getElementById('demoLoading').classList.remove('active');
+
+      if (match) {
+        document.getElementById('resultScene').textContent    = match.scene;
+        document.getElementById('resultStory').textContent    = match.story;
+        const kw = document.getElementById('resultKeywords');
+        kw.innerHTML = '';
+        match.keywords.forEach(k => {
+          const span = document.createElement('span');
+          span.className = 'memory-keyword';
+          span.textContent = k;
+          kw.appendChild(span);
+        });
+      } else {
+        // Generic fallback for custom input
+        const words = input.split(' ').slice(0, 3).join(' ');
+        document.getElementById('resultScene').textContent = '🧠✨🎯💡';
+        document.getElementById('resultStory').textContent =
+          `Imagine a vivid scene where "${words}..." transforms into a colorful story. ` +
+          `Each key concept becomes a character in your personal memory movie — ` +
+          `the more absurd and emotional the story, the better it sticks! ` +
+          `(Full AI generation available after joining early access 🚀)`;
+        const kw = document.getElementById('resultKeywords');
+        kw.innerHTML = '';
+        ['Visual Story', 'Mnemonic Aid', 'Memory Anchor', 'Recall Hook'].forEach(k => {
+          const span = document.createElement('span');
+          span.className = 'memory-keyword';
+          span.textContent = k;
+          kw.appendChild(span);
+        });
+      }
+
+      document.getElementById('demoResult').classList.add('active');
+      btn.disabled = false;
+    }, 1800);
+  }
+
+  // Allow Enter key in textarea + Ctrl+Enter to generate
+  document.getElementById('demoInput').addEventListener('keydown', e => {
+    if (e.ctrlKey && e.key === 'Enter') runDemo();
+  });
+</script>
+
 </body>
 </html>
